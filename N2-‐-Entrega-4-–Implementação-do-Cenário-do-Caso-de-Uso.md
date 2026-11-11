@@ -94,3 +94,101 @@ Conforme solicitado nos requisitos da Entrega 4, implementamos a persistência e
 ```csv
 PROTOCOLO;CELULAR_ASSINANTE;ID_PLANO;NOME_PLANO;VALOR_TOTAL;STATUS_ASSINATURA;STATUS_PEDIDO;STATUS_PAGAMENTO;PREVISAO_ENTREGA;ENDERECO
 MR-2026-4821;(11) 99876-5432;PLANO_SEM_5;Plano Semanal Compacto (5 refeicoes);149.90;ATIVA;APROVADO;AUTORIZADO;13/11/2026;Rua da Consolacao, 930 (Bloco B) - Consolacao, Sao Paulo/SP - CEP: 01302-907
+```
+
+**Exemplo de registros gravados em `dados/itens_pedido.csv`:**
+```csv
+PROTOCOLO_ASSINATURA;ID_PEDIDO;ID_REFEICAO;NOME_REFEICAO;CATEGORIA;QUANTIDADE
+MR-2026-4821;1042;REF01;File Mignon Grelhado ao Molho de Ervas;Prato Principal [Proteina: Carne Bovina, 350g, 420 kcal];2
+MR-2026-4821;1042;REF02;Frango Grelhado com Crosta de Gergelim;Prato Principal [Proteina: Peito de Frango, 320g, 380 kcal];2
+MR-2026-4821;1042;REF06;Mousse de Cacau 70% com Chia;Sobremesa [Zero Acucar, 140 kcal];1
+```
+
+---
+
+## 5. Evidência de Execução (Fluxo Principal e Fluxos Alternativos)
+
+Ao executar a classe `minharefeicao.Main`, o console rastreia passo a passo cada mensagem enviada no Diagrama de Sequência (`[Seq 1]` a `[Seq 55]` no Fluxo Principal, e `[Seq A1]` / `[Seq A2]` nos Fluxos Alternativos):
+
+### 5.1. Saída do Fluxo Principal (Passos 1 a 55 + Persistência CSV)
+```text
+>>> INICIANDO SIMULACAO DO FLUXO PRINCIPAL (CENARIO: ASSINAR PLANO DE REFEICOES) <<<
+
+[Seq 1: Ator -> viewAssinatura.solicitarAutenticacaoSMS] Celular: (11) 99876-5432
+  [Seq 2: ctrlAssinatura.solicitarCodigoSMS] Iniciando solicitacao de codigo SMS...
+  [Seq 3: a:Assinante.buscarPorCelular] Assinante localizado/inicializado para o celular (11) 99876-5432
+  [Seq 4: <<create>> c:CodigoConfirmacao] Codigo SMS '123456' gerado para (11) 99876-5432
+  [Seq 6: viewAssinatura.confirmarEnvioSMS] TELA: Codigo SMS enviado! Verifique seu celular.
+
+[Seq 7: Ator -> viewAssinatura.confirmarAutenticacaoSMS] Codigo inserido: 123456
+  [Seq 8: ctrlAssinatura.validarCodigoSMS] Validando codigo informado...
+  [Seq 9: c:CodigoConfirmacao.validar] Tentativa 1/3 -> validado = true
+  [Seq 11: a:Assinante.autenticar] Assinante autenticado com sucesso (ativo = true)
+  [Seq 12: viewAssinatura.exibirPlanosDisponiveis] TELA: Autenticacao concluida! Planos disponiveis:
+     -> [PLANO_SEM_5] Plano Semanal Compacto (5 refeicoes) - R$ 149.90
+     -> [PLANO_SEM_10] Plano Semanal Completo (10 refeicoes) - R$ 279.90
+     -> [PLANO_MEN_20] Plano Mensal Fit (20 refeicoes) - R$ 499.90
+
+[Seq 13: Ator -> viewAssinatura.selecionarPlanoEPreferencias] Plano: PLANO_SEM_5 | Preferencias: [Low Carb, Proteico]
+  [Seq 14: ctrlAssinatura.iniciarAssinatura] Coordenando criacao da assinatura e filtro de cardapio...
+  [Seq 15: a:Assinante.vincularPreferencias] Preferencias vinculadas: [Low Carb, Proteico]
+  [Seq 16: pl:Plano.buscarPlano] Plano selecionado: Plano Semanal Compacto (5 refeicoes) | Limite: 5 refeicoes | R$ 149.90
+  [Seq 17: <<create>> as:Assinatura.criar] Criando Assinatura para o celular (11) 99876-5432
+  [Seq 18: <<create>> pe:Pedido.criarPedidoInicial] Pedido inicial criado com status EM_ELABORACAO
+  [Seq 20: ca:Cardapio.buscarCompativeis] Consultando colecao de refeicoes do cardapio (Semana Atual - Nov/2026)...
+  [Seq 21: :Refeicao(CatalogoRefeicoes).filtrarPorPreferencias] Percorrendo colecao de refeicoes...
+  [Seq 22: r:Refeicao.verificarCompatibilidade] 6 refeicoes compativeis encontradas.
+  [Seq 23: viewAssinatura.exibirCardapio] TELA: Cardapio personalizado carregado (Selecione ate 5 refeicoes)
+
+[Seq 24: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF01 | Quantidade: 2
+  [Seq 26: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF01 - File Mignon Grelhado ao Molho de Ervas
+  [Seq 29: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'File Mignon Grelhado ao Molho de Ervas' (qtde: 2)
+  [Seq 32: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
+  [Seq 33: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 2/5 (Saldo restante: 3)
+  [Seq 34: viewAssinatura.atualizarBarraProgresso] TELA: Barra de progresso atualizada! Refeicoes restantes: 3
+
+[Seq 24: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF02 | Quantidade: 2
+  [Seq 33: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 4/5 (Saldo restante: 1)
+
+[Seq 24: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF06 | Quantidade: 1
+  [Seq 33: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 5/5 (Saldo restante: 0)
+
+[Seq 35: Ator -> viewAssinatura.registrarLocalEntrega] CEP: 01302-907
+  [Seq 37: <<create>> en:Endereco.criar] Instanciando endereco de entrega...
+  [Seq 38: en:Endereco.validarCEP] CEP 01302-907 validado = true
+  [Seq 39: as:Assinatura.vincularEndereco] Endereco vinculado: Rua da Consolacao, 930 (Bloco B) - Consolacao, Sao Paulo/SP - CEP: 01302-907
+  [Seq 40: as:Assinatura.calcularValorTotal] Valor total apurado: R$ 149.90
+  [Seq 41: as:Assinatura.atualizarStatus] Status da Assinatura: AGUARDANDO_PAGAMENTO
+
+[Seq 42: Ator -> viewAssinatura.efetuarPagamentoAssinatura] Titular: GIOVANI O CESTARI | Final Cartao: 8899
+  [Seq 44: <<create>> cc:CartaoCredito.criar] Instanciando CartaoCredito do titular GIOVANI O CESTARI
+  [Seq 47: <<create>> pg:Pagamento.criar] Pagamento criado no valor de R$ 149.90 (Status: PENDENTE)
+  [Seq 48: opCartao:OperadoraCartao.autorizarTransacao] Consultando Operadora Visa/Mastercard Gateway para R$ 149.90 -> autorizado = true
+  [Seq 50: pg:Pagamento.confirmarAutorizacao] Status do Pagamento atualizado para: AUTORIZADO
+  [Seq 51: pe:Pedido.aprovarPedido] Status do Pedido atualizado para: APROVADO
+  [Seq 52: as:Assinatura.ativarAssinatura] Assinatura ATIVA! Protocolo: MR-2026-4821
+  [Seq 54: PersistenciaCSV.salvarAssinatura] Dados persistidos com sucesso em 'dados/assinaturas.csv' e 'dados/itens_pedido.csv'!
+  [Seq 55: viewAssinatura.exibirConfirmacaoSucesso] TELA DE SUCESSO: ASSINATURA CONFIRMADA E ATIVA!
+```
+
+### 5.2. Saída dos Fluxos Alternativos (A1: SMS Inválido/Limite de Tentativas e A2: Cartão Recusado)
+```text
+--- [FLUXO ALTERNATIVO A1: Codigo SMS Invalido e Bloqueio por Limite de Tentativas] ---
+[Seq 7: Ator -> viewAssinatura.confirmarAutenticacaoSMS] Codigo inserido: 000000
+  [Seq 9: c:CodigoConfirmacao.validar] Tentativa 1/3 -> validado = false
+  [Seq A1: viewAssinatura.exibirErroSMS] TELA (ALERTA SMS): Codigo invalido (Tentativa 1/3). Tente novamente.
+
+[Seq 7: Ator -> viewAssinatura.confirmarAutenticacaoSMS] Codigo inserido: 999999
+  [Seq 9: c:CodigoConfirmacao.validar] Tentativa 2/3 -> validado = false
+  [Seq A1: viewAssinatura.exibirErroSMS] TELA (ALERTA SMS): Codigo invalido (Tentativa 2/3). Tente novamente.
+
+[Seq 7: Ator -> viewAssinatura.confirmarAutenticacaoSMS] Codigo inserido: 111111
+  [Seq 9: c:CodigoConfirmacao.validar] Tentativa 3/3 -> validado = false
+  [Seq A1: viewAssinatura.exibirErroSMS] TELA (ALERTA SMS): Limite maximo de 3 tentativas excedido! Solicite um novo codigo SMS.
+
+--- [FLUXO ALTERNATIVO A2: Pagamento Nao Autorizado pela Operadora de Cartao] ---
+[Seq 42: Ator -> viewAssinatura.efetuarPagamentoAssinatura] Titular: CLIENTE TESTE RECUSA | Final Cartao: 0000
+  [Seq 48: opCartao:OperadoraCartao.autorizarTransacao] Consultando Operadora Visa/Mastercard Gateway para R$ 149.90 -> autorizado = false
+  [Seq A2: pg:Pagamento.registrarRecusa] Status do Pagamento atualizado para: NAO_AUTORIZADO
+  [Seq A2: viewAssinatura.exibirErroPagamento] TELA (ERRO DE PAGAMENTO): Pagamento nao autorizado pela operadora. Informe outro cartao de credito.
+```

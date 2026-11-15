@@ -15,7 +15,7 @@
 
 * 🎥 **Vídeo de Explicação (UML ↔ Código Java e Execução do Sistema):** [**CLIQUE AQUI PARA ASSISTIR AO VÍDEO**](COLE_O_LINK_DO_SEU_VIDEO_AQUI)
 * 💻 **Código-Fonte Completo em Java (Repositório Git):** [**Acessar Diretório `src/minharefeicao/` no GitHub**](https://github.com/GiovaniCestari/N2---Entrega-3-Diagrama-de-Sequencia-e-Diagrama-de-Classes-de-Projeto/tree/main/src/minharefeicao)
-* 📄 **Instruções de Compilação e Execução (`README.md`):** [**Acessar ReadMe do Projeto**](https://github.com/GiovaniCestari/N2---Entrega-3-Diagrama-de-Sequencia-e-Diagrama-de-Classes-de-Projeto#readme)
+* 📄 **Instruções de Compilação e Execução (`README.md`):** [**Acessar ReadMe do Projeto**](https://github.com/GiovaniCestari/MinhaRefeicao-N2-Entrega4/blob/main/README.md)
 * 💾 **Arquivos de Persistência Gerados (`.csv`):** [**Acessar Diretório `dados/` (`assinaturas.csv` e `itens_pedido.csv`)**](https://github.com/GiovaniCestari/N2---Entrega-3-Diagrama-de-Sequencia-e-Diagrama-de-Classes-de-Projeto/tree/main/dados)
 
 ---

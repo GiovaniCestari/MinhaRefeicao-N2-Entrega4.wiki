@@ -24,7 +24,7 @@
 
 Para garantir correspondência total entre o desenho da solução e a implementação em Java, aplicamos integralmente as melhorias indicadas no feedback da Entrega 3:
 1. **Visão Unificada do Todo:** O Diagrama de Sequência do Fluxo Principal e o Diagrama de Classes de Projeto foram consolidados sem quebras em partes cronológicas, preservando a visão integral do cenário.
-2. **Separação dos Fluxos Alternativos:** Para aumentar a legibilidade da distribuição de estímulos, o Fluxo Principal (Passos 1 a 55) foi separado em um diagrama próprio, enquanto os Fluxos Alternativos e de Exceção (**A1: Código SMS inválido e limite de 3 tentativas**; **A2: Pagamento recusado pela operadora de cartão**) foram representados em um diagrama dedicado.
+2. **Separação dos Fluxos Alternativos:** Para aumentar a legibilidade da distribuição de estímulos, o Fluxo Principal (Passos 1 a 62) foi separado em um diagrama próprio, enquanto os Fluxos Alternativos e de Exceção (**FA1: Código SMS inválido e limite de 3 tentativas**; **FA2: Quantidade de refeições acima do limite do plano**; **FA3: Pagamento recusado pela operadora de cartão**) foram representados em um diagrama dedicado.
 3. **Nomes dos Estímulos Refletindo Ações de Negócio:** Substituímos verbos genéricos de preenchimento (`informar...`) por verbos de negócio na interação do Ator `Assinante` com a `TelaAssinatura`: `solicitarAutenticacaoSMS(celular)`, `confirmarAutenticacaoSMS(celular, codigoInformado)`, `selecionarPlanoEPreferencias(idPlano, listaPref)`, `incluirRefeicaoNoPedido(idRefeicao, qtde)`, `registrarLocalEntrega(dadosEndereco)` e `efetuarPagamentoAssinatura(numero, titular, validade)`.
 4. **Encerramento das Interações na Fronteira:** Removemos os estímulos que retornavam da interface para o Ator, encerrando a resposta visual nos métodos de exibição da própria classe `TelaAssinatura <<Fronteira>>`.
 
@@ -32,19 +32,20 @@ Para garantir correspondência total entre o desenho da solução e a implementa
 
 ## 2. Diagramas UML Sincronizados com a Implementação em Java
 
-### 2.1. Diagrama de Sequência — Fluxo Principal Completo (Passos 1 a 55)
+### 2.1. Diagrama de Sequência — Fluxo Principal Completo (Passos 1 a 62)
 O diagrama abaixo detalha o fluxo principal completo do cenário **Assinar Plano de Refeições**, desde a autenticação por SMS até a autorização do pagamento e gravação nos arquivos `.csv` via `PersistenciaCSV`.
 
 ![Diagrama de Sequência - Fluxo Principal Completo](https://www.plantuml.com/plantuml/png/dLZTRjis5BxNKn3PZLAaGTkj660aHbqdAJeqZL5tlTc6WPPeboijgeUKc_LjYbqCs6lanNP8YY8fArQsN8L7_BvpU7v9lr2QWcws8jjINgs1RXbH9PcpwkuRS4bcIl6A0ba8Madoc5o9vbQI1V2gu3KLP2wtjM1QaloQreoMajGKAFc9xkXnHXijgsQxOa2EpbRJ9vEZJ7tYbTcn9IjQVDg0RAfoBeK4yjsL_OjsAFsdG6iqyC9Q67rXdnjM5UoQAKKtR2RufY85gpI3QDS2JyQDcPLUqBBarOOyZpw_bBT3uYszRMcN_2iZJtzy4dqisPesGb_9IhklpmQiYlGUtZW3a5_2bgVPHruoifPIh-Hjbj52erzS1F1eX2eoGqbM1tvojEFiYzkY6w2_LXFodWaQ94S6zW4taREpAq1TZ0ETJbCIMSznIQM1tzGCC8v0dSZYEzaXaaA3I2sP9nBBP4H8CaSEa48mwBDOO7TcY-bMDwi_47jPQLxIaktfjofboJSIwTSSjhHexNVIm_1Q6BpDSukn_ns6K1MCxKuObYFwcDN7Ibws2ks_Uw32kAdGN5QA74t8Qyss4GXh1oNuoVZKR-ohuhLHrKEQvOX3NH0fbBJchRfsCMRbExPcF7XV-FL1Cy6eIv1-STXELXdWPLKoO8K3-iN80OlsW9ZdSq3NwEwKUanflR7Xenlic5MBwrOZQjNEXHuKLnYyWjFvyeFJh7OE6puQU7P-JfwUagKKIABftTztVqd2o0SgK85ROUEODRWVrRII7QTaURqav-UPQHlayTJrWGbHBGzq2FGnRiqB9Xf1uTYq7hwZs7CC8hCmXDlYZU2kh8Q1Pczc0GXCAdX2A9cSarMZ2WeB2NE77U28OLd9XkLEXx6kA_97Zr39sLa137TFfwG0xeqTijJZii3mE9osiC9NjW76HaGmRq7htgBjFd1PxRXrpt42D9w9rjR5_H1r7FU4wAIrwtMrbhYjb2Cnav-CptSsOVRZTeWj2MJmqAGbmuaVYFC3D8Uz79DfQDWXJ-_da_SHvFTbJuA8z5BSFAXqECVQwB1Rlk9W9uIwuAgM5TynhXuIPwpaPwV4pZ-gG-sw-nKZLrpWOBGImEO7T_-Oze1JHN3JMIWmDLJG35igTbJgRBfqMDjPLCvBApmX0XiADPz6SeLNMDwOUTqWEqnngD9tU4yq2POOD4Jo7qfz6aRpXDGYwYL6x6sDkFtscBUJTQ5Dv_PW2ydf2IhSixh5P2c3uGmZVP3FVNvjtIqmUVO9V9QgVPzuhLrfHgCP-mScbv0R6RnZRkecsqsU3eOnuBEOorPz6E0JiZOfQZltQ5GZO1QJ86SysasxQuspuTmnu6iUR5vnsnpOe8w8A7PIB4vKt-igMtfxJJuwGEoKQ3uSWiS-7UmXVaVUfp6rjkMQjSdyaBxo_Icvnhw2BnTyg4Yh_EuRSfk5IpNJEeIKDVb5IrItz6q3lvor-jnn9LDMyMyP8RrUWnKj6WxUBM-beyQwyw8JybcNx1YXgOs4z1eDlhuyvZ3S7fcGC8NYV8IGumDiAKyKJaBsqi9P1VZfdXG89eJAnkvBXHjSjEIk2vkxTGxk8Br0HjPq72WCVCOIVpSVxa8muA4MWIAFZMXCaWhRXvVDoaOUYzV4E3-E0RrZyJfrH50H6JiDBn0RpvpNVO_Rhti-zTA4ArRVNYdUf5cPzvoP-irVK4r0tZ7i5JWuKisnp_iLYIqLTNwby982O9kH6vosIkO9tN7l92up--N8gjAMv0-dv8AjSQ2sWrwIDn9ZOUOxlWw0RQYP-QpuwDuDPWCgQhPoOCZZRcn_s7ajHGlFpQL9-UVEo60lhIdWTuzHH8CTEU8drN1UtiSJ8REOfKVQXNn-kS34J7Q6Cx0gxdqnTNe5yLCqt47ytfnL3ntX-sI-aF3f9U6zAQNzkRsFwZ9hgV5VbSzU_JnxTp5xUt7p-sBsQdPz-VRzpV7OYE-F3fSe2ugfwj-TELKF6nNFJydbcXbfbvWToOb_cRgx9y6tAIRfB6pUJqsiJZmXT1JHrR5gjWoGKtFjNXhjJP-Dv6eDiZ0_mmNI1r6bEHiUyiCP-o16pv45jeIwoziBa_zEZaaHxOuk2qNlUk2flSN9JmZ3Hk-wrCDdMn7VSoDibX155jIRv1eSGtm1XL_xxDDA0cPkE-3Q5Rm7MYdp9CthJMH1Xym2HtoDJSZwBwu0xePiV8RqJMnv2kleuSEC7J8UDHIJRUUlumbZDoq6HyXz7GVfj2oaS3upiFWnzV-RpuQPUxSdDw-y7LUqw-EZ7MJgVr-o8pArodIEa9XsMvAgJdBF9JRytBfi2ZipEnVWYoarSxn1lS3fsMp5lm00)
 
 ---
 
-### 2.2. Diagrama de Sequência — Fluxos Alternativos e de Exceção (A1 e A2)
+### 2.2. Diagrama de Sequência — Fluxos Alternativos e de Exceção (FA1, FA2 e FA3)
 O diagrama abaixo modela separadamente os tratamentos de erro e exceção previstos no cenário:
-* **Fluxo Alternativo A1:** Código SMS incorreto (quando `tentativas < 3`) e bloqueio da validação por excesso de tentativas (`tentativas >= 3`).
-* **Fluxo Alternativo A2:** Transação não autorizada pela `OperadoraCartao`, acionando `registrarRecusa()` na entidade `Pagamento` e exibindo o erro na `TelaAssinatura`.
+* **Fluxo Alternativo FA1:** Código SMS incorreto (quando `tentativas < 3`) e bloqueio da validação por excesso de tentativas (`tentativas >= 3`).
+* **Fluxo Alternativo FA2:** Quantidade de refeições acima do limite do plano contratado: `Pedido.validarLimiteRefeicoes()` detecta o excesso, o item é removido via `ColecaoItensPedido.remover()`, a `LimiteRefeicoesExcedidoException` é tratada em `CtrlAssinatura.addRefeicao()` e a `TelaAssinatura` exibe o limite do plano (`exibirErroLimitePlano()`), solicitando o ajuste da seleção.
+* **Fluxo Alternativo FA3:** Transação não autorizada pela `OperadoraCartao`, acionando `registrarRecusa()` na entidade `Pagamento` e exibindo o erro na `TelaAssinatura`.
 
-![Diagrama de Sequência - Fluxos Alternativos](https://www.plantuml.com/plantuml/png/dPNDRjim3CVlUWeYkwH04xJTpMY2Ua4A1EWNbg2NRHWOc_6qAf8dorcsjobss0Fi4V9Ye-maijTFB3Snv8yK-HTzLZYqhbmgiKIf5nQN14KA8zARUoiDn4KXDLguKQWDzE1SbMjJGAmSMOrEhlX0a1ACrmbjVcz-6UZ6nsoAJmu4bixeSZad2vtJ-J0-YZgYk9CwHyu3SqpkCcjAdOwCCXRUd5U_XaVXVYWknrcPL2Ks_g5l9Uc4BgaeCADOoKn3GfghQdZTyDLa8dFKxWRJLEeCZeyQ_xypwqVjAIsmLExSQ3ULFmcEtuelak-uCCRDpLe8J1mNNFU6Sm9oHzWYyf0GEYj9tsiNLrhyg2EOaS9WwVYmMtQ2qzDpoxb8MXmEsn2JZ_Y8neTVvsGnDHPhKnM_jpq7IPnLxKf6BKj5yYQ6Z9XXZL9a7r2gG9FApB3JGjeb9jigQklr_2i3njh955FwDppFVFmDPYmnxUgu_Ub1g1WCQgqrfGRnCLUm-UEJmVHo2XEzsjmhcHem9Lp8fNIL5cUCz06SmSiozGw3WV0ZWjwmxda4oVOIDYuT1yZ4NuUftOHKgT0UieVFDD4BmswfEV1pPoedyGXHSPXNTIu2SmVH05R8zQ2jE_9AcWU8Yk9f-rv6MnXN7y3TPp2xI14OlL1V4xP0LT0Xk7sZH4gFS0Gg1n-25vp2nUHoCXj_deslPl5iSXjFFmceC_H2QsajvzAEhQqwqDcDJEx6rQz6HA3Dgfe_zJi7WhYaLhBXuB-o1HqqMBJLGH-cHh4cw-G6ahgqAhzEMrtmGscSgv4_8SkJXh3XoYz1rfInygTlTywlll5E7mgH5kHAj7j2U9XTtfva3GzAkbf4so7I2rhChKdyQWpGLw5QGWmbHu3XEgoUtSdEBEh2FvjkdZKm-qWH60qXjc6L59kD3j6xIbfh8W9BcUIF0jhtb9G5TXkPcvvDPil-j7v2jpfXdjhFCzJSX_hj4UyStfIGy99Z3w-WbzHpnXBZxzXV)
+![Diagrama de Sequência - Fluxos Alternativos](https://www.plantuml.com/plantuml/png/dLRDRkCs4BxhAGRkHG4STxEv6RQngc431lBNsjXBMnIqDFPoGv4AHRdf5dsNBdhegQUYJ-0Nwv2KJIfkaaLpSKZDVFDnvfiXtzM6QTEK8YaPbnlDIeIwW2dA_MVD5MHrpINJS2UOL70ESz4ygXeoOL1BPlYE5WW5mkmnn_sV-pyKfFFieW_px2rzc6UNPmbhZ99DkKODlT5wahqPzfBwdikAKJXOi_n-grKZYwaIIiDNS_SNMTJc5q6iZEQvOnfzmOS6POxNMDTiYvdWMmavIY8NMNsZ7kzOKN2vXOitqNw16zO8CrVIBFadX8lBv0EdesoKCclrc2GZ5tcIaBdXEQ-ODF1h0X2X_PQClcwj4fORukypHXI0KPvef-FUst7ysPkOHhCVv11MA5ZOwLctzsG4ez5S4pNacasw77ggcjAIAUj-Mw5cXTBCRpd_uzvB8BdHeijasjbnI7QBGAQ4ePKGg4zGdACg-5QHqORhakKj2xzxk_v803DfUC4AVEfUeVM_mu8Ntid_U-AKs-2vuKhMq1l2mc0PEP5oQ8S-MQO7mvDGMnUARKdZqhJH3gkJWCbuxCKUQvtqV46dtVzj3mRBwoKiv6x_MH0FK0rSyP8RrmqhmhGU5C8sXYKAut5YvG3d4r_V8UHjmdJM47jYQbD7g6cEeX5Czyd2Hbh8ZIApGfrPZH4g1R4GYSCXF5Ub8QXx68vXnuWFqpxxNuXc0HA7Oj6ETHksOCG-0ASlm1myau1n7lZ5O1icQko3EIOgAV0_S18c37mVh604LulhnMhsqsfsiyfMY_VPyaTgISyzf1OV-PhhcTOk0xr3oVYXN0DN8WIfTau0EEYT9KYKEi4cu_yLBUWWmi9M1mDOAa6YzC4Lv9wQYo-BJXPiKQArA_bpkdmxX6yRrkhNXluEDyXf8l-3DQaqLsN5pFwl7GgIGGcgdUYdekGo5mtNpftaUADydwMyE6pruS4K-8eMQKGUx5zoxGWlzFuGQYQyK5X1oL9q1zcUJxL7w8DmENQ7YE2E24d0UWBSgjZNoFDIMASTFAa8I_Fj1mDgq_4soZ2nH1enbXCndCHCkb6FKsa86akrGvtogjCj_djN-UrUX1II-eJqORJOtygElFWKVS_LJIBRf56GaANdXNmLaBge1Qyh9VaEUNtsgbfT8kt9tKtOZrDo6z-K7njwXm23Xo1XyeED4xf6yfKCzh_JXI_QLmPPw4ZXL8dyy6QfD6cOXhuOFDijbz5503SMZqQmqloJBMb55t9qXPws2CKr3TD7X71dflJEGMrppusVkUtCUwrTAgro-uW9e5y4rMcVG9dQBnp7zb2xqYlDP6rlcRJQHZ17poHWHBBhWhd97LSwU1yRERvMhVgtd9vlZ8PAtjGiZHisikn8DDv_NgKXMxrGJsdh6JWFm5zL9AY67Z6GqwE0BEp0VKs-xsWYsnVdlm)
 
 ---
 
@@ -93,24 +94,24 @@ Conforme solicitado nos requisitos da Entrega 4, implementamos a persistência e
 **Exemplo de registro gravado em `dados/assinaturas.csv`:**
 ```csv
 PROTOCOLO;CELULAR_ASSINANTE;ID_PLANO;NOME_PLANO;VALOR_TOTAL;STATUS_ASSINATURA;STATUS_PEDIDO;STATUS_PAGAMENTO;PREVISAO_ENTREGA;ENDERECO
-MR-2026-4821;(11) 99876-5432;PLANO_SEM_5;Plano Semanal Compacto (5 refeicoes);149.90;ATIVA;APROVADO;AUTORIZADO;13/11/2026;Rua da Consolacao, 930 (Bloco B) - Consolacao, Sao Paulo/SP - CEP: 01302-907
+MR-2026-7572;(11) 99876-5432;PLANO_SEM_5;Plano Semanal Compacto (5 refeicoes);149.90;ATIVA;APROVADO;AUTORIZADO;17/11/2026;Rua da Consolacao, 930 (Bloco B) - Consolacao, Sao Paulo/SP - CEP: 01302-907
 ```
 
 **Exemplo de registros gravados em `dados/itens_pedido.csv`:**
 ```csv
 PROTOCOLO_ASSINATURA;ID_PEDIDO;ID_REFEICAO;NOME_REFEICAO;CATEGORIA;QUANTIDADE
-MR-2026-4821;1042;REF01;File Mignon Grelhado ao Molho de Ervas;Prato Principal [Proteina: Carne Bovina, 350g, 420 kcal];2
-MR-2026-4821;1042;REF02;Frango Grelhado com Crosta de Gergelim;Prato Principal [Proteina: Peito de Frango, 320g, 380 kcal];2
-MR-2026-4821;1042;REF06;Mousse de Cacau 70% com Chia;Sobremesa [Zero Acucar, 140 kcal];1
+MR-2026-7572;4170;REF01;File Mignon Grelhado ao Molho de Ervas;Prato Principal [Proteina: Carne Bovina, 350g, 420 kcal];2
+MR-2026-7572;4170;REF02;Frango Grelhado com Crosta de Gergelim;Prato Principal [Proteina: Peito de Frango, 320g, 380 kcal];2
+MR-2026-7572;4170;REF06;Mousse de Cacau 70% com Chia;Sobremesa [Zero Acucar, 140 kcal];1
 ```
 
 ---
 
 ## 5. Evidência de Execução (Fluxo Principal e Fluxos Alternativos)
 
-Ao executar a classe `minharefeicao.Main`, o console rastreia passo a passo cada mensagem enviada no Diagrama de Sequência (`[Seq 1]` a `[Seq 55]` no Fluxo Principal, e `[Seq A1]` / `[Seq A2]` nos Fluxos Alternativos):
+Ao executar a classe `minharefeicao.Main`, o console rastreia passo a passo cada mensagem enviada no Diagrama de Sequência (`[Seq 1]` a `[Seq 62]` no Fluxo Principal, numerados exatamente como as mensagens do Diagrama de Sequência, e `[Seq FA1]` / `[Seq FA2]` / `[Seq FA3]` nos Fluxos Alternativos):
 
-### 5.1. Saída do Fluxo Principal (Passos 1 a 55 + Persistência CSV)
+### 5.1. Saída do Fluxo Principal (Passos 1 a 62 + Persistência CSV)
 ```text
 >>> INICIANDO SIMULACAO DO FLUXO PRINCIPAL (CENARIO: ASSINAR PLANO DE REFEICOES) <<<
 
@@ -124,71 +125,253 @@ Ao executar a classe `minharefeicao.Main`, o console rastreia passo a passo cada
   [Seq 8: ctrlAssinatura.validarCodigoSMS] Validando codigo informado...
   [Seq 9: c:CodigoConfirmacao.validar] Tentativa 1/3 -> validado = true
   [Seq 11: a:Assinante.autenticar] Assinante autenticado com sucesso (ativo = true)
-  [Seq 12: viewAssinatura.exibirPlanosDisponiveis] TELA: Autenticacao concluida! Planos disponiveis:
+  [Seq 13: viewAssinatura.exibirPlanosDisponiveis] TELA: Autenticacao concluida! Planos disponiveis:
      -> [PLANO_SEM_5] Plano Semanal Compacto (5 refeicoes) - R$ 149.90
      -> [PLANO_SEM_10] Plano Semanal Completo (10 refeicoes) - R$ 279.90
      -> [PLANO_MEN_20] Plano Mensal Fit (20 refeicoes) - R$ 499.90
 
-[Seq 13: Ator -> viewAssinatura.selecionarPlanoEPreferencias] Plano: PLANO_SEM_5 | Preferencias: [Low Carb, Proteico]
-  [Seq 14: ctrlAssinatura.iniciarAssinatura] Coordenando criacao da assinatura e filtro de cardapio...
-  [Seq 15: a:Assinante.vincularPreferencias] Preferencias vinculadas: [Low Carb, Proteico]
-  [Seq 16: pl:Plano.buscarPlano] Plano selecionado: Plano Semanal Compacto (5 refeicoes) | Limite: 5 refeicoes | R$ 149.90
-  [Seq 17: <<create>> as:Assinatura.criar] Criando Assinatura para o celular (11) 99876-5432
-  [Seq 18: <<create>> pe:Pedido.criarPedidoInicial] Pedido inicial criado com status EM_ELABORACAO
-  [Seq 20: ca:Cardapio.buscarCompativeis] Consultando colecao de refeicoes do cardapio (Semana Atual - Nov/2026)...
-  [Seq 21: :Refeicao(CatalogoRefeicoes).filtrarPorPreferencias] Percorrendo colecao de refeicoes...
-  [Seq 22: r:Refeicao.verificarCompatibilidade] 6 refeicoes compativeis encontradas.
-  [Seq 23: viewAssinatura.exibirCardapio] TELA: Cardapio personalizado carregado (Selecione ate 5 refeicoes)
+[Seq 14: Ator -> viewAssinatura.selecionarPlanoEPreferencias] Plano: PLANO_SEM_5 | Preferencias: [Low Carb, Proteico]
+  [Seq 15: ctrlAssinatura.iniciarAssinatura] Coordenando criacao da assinatura e filtro de cardapio...
+  [Seq 16: a:Assinante.vincularPreferencias] Preferencias vinculadas: [Low Carb, Proteico]
+  [Seq 17: pl:Plano.buscarPlano] Plano selecionado: Plano Semanal Compacto (5 refeicoes) | Limite: 5 refeicoes | R$ 149.90
+  [Seq 18: <<create>> as:Assinatura.criar] Criando Assinatura para o celular (11) 99876-5432
+  [Seq 19: <<create>> pe:Pedido.criarPedidoInicial] Pedido inicial criado com status EM_ELABORACAO
+  [Seq 21: ca:Cardapio.buscarCompativeis] Consultando colecao de refeicoes do cardapio (Semana Atual - Nov/2026)...
+  [Seq 22: :Refeicao(CatalogoRefeicoes).filtrarPorPreferencias] Percorrendo colecao de refeicoes...
+  [Seq 23: r:Refeicao.verificarCompatibilidade] 6 refeicoes compativeis encontradas.
+  [Seq 26: viewAssinatura.exibirCardapio] TELA: Cardapio personalizado carregado (Selecione ate 5 refeicoes):
+     -> [REF01] File Mignon Grelhado ao Molho de Ervas | Prato Principal [Proteina: Carne Bovina, 350g, 420 kcal]
+     -> [REF02] Frango Grelhado com Crosta de Gergelim | Prato Principal [Proteina: Peito de Frango, 320g, 380 kcal]
+     -> [REF03] Salmao Assado com Alecrim | Prato Principal [Proteina: Salmao, 300g, 460 kcal]
+     -> [REF04] Mix de Brocolis, Couve-Flor e Cenoura no Vapor | Acompanhamento [Porcao: 180g, 110 kcal]
+     -> [REF05] Pure de Mandioquinha Fit com Azeite Trufado | Acompanhamento [Porcao: 150g, 190 kcal]
+     -> [REF06] Mousse de Cacau 70% com Chia | Sobremesa [Zero Acucar, 140 kcal]
 
-[Seq 24: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF01 | Quantidade: 2
-  [Seq 26: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF01 - File Mignon Grelhado ao Molho de Ervas
-  [Seq 29: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'File Mignon Grelhado ao Molho de Ervas' (qtde: 2)
-  [Seq 32: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
-  [Seq 33: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 2/5 (Saldo restante: 3)
-  [Seq 34: viewAssinatura.atualizarBarraProgresso] TELA: Barra de progresso atualizada! Refeicoes restantes: 3
+[Seq 27: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF01 | Quantidade: 2
+  [Seq 28: ctrlAssinatura.addRefeicao] Buscando refeicao na colecao e adicionando ao pedido...
+  [Seq 29: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF01 - File Mignon Grelhado ao Molho de Ervas
+  [Seq 31: pe:Pedido.adicionarItem] Adicionando refeicao ao pedido...
+  [Seq 32: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'File Mignon Grelhado ao Molho de Ervas' (qtde: 2)
+  [Seq 33: ip:ItemPedido.calcularSubtotalPorcoes] Subtotal calculado: 2 porcao(oes)
+  [Seq 35: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
+  [Seq 36: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 2/5 (Saldo restante: 3)
+  [Seq 38: viewAssinatura.atualizarBarraProgresso] TELA: Barra de progresso atualizada! Refeicoes restantes para fechar o plano: 3
 
-[Seq 24: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF02 | Quantidade: 2
-  [Seq 33: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 4/5 (Saldo restante: 1)
+[Seq 27: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF02 | Quantidade: 2
+  [Seq 28: ctrlAssinatura.addRefeicao] Buscando refeicao na colecao e adicionando ao pedido...
+  [Seq 29: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF02 - Frango Grelhado com Crosta de Gergelim
+  [Seq 31: pe:Pedido.adicionarItem] Adicionando refeicao ao pedido...
+  [Seq 32: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'Frango Grelhado com Crosta de Gergelim' (qtde: 2)
+  [Seq 33: ip:ItemPedido.calcularSubtotalPorcoes] Subtotal calculado: 2 porcao(oes)
+  [Seq 35: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
+  [Seq 36: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 4/5 (Saldo restante: 1)
+  [Seq 38: viewAssinatura.atualizarBarraProgresso] TELA: Barra de progresso atualizada! Refeicoes restantes para fechar o plano: 1
 
-[Seq 24: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF06 | Quantidade: 1
-  [Seq 33: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 5/5 (Saldo restante: 0)
+[Seq 27: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF06 | Quantidade: 1
+  [Seq 28: ctrlAssinatura.addRefeicao] Buscando refeicao na colecao e adicionando ao pedido...
+  [Seq 29: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF06 - Mousse de Cacau 70% com Chia
+  [Seq 31: pe:Pedido.adicionarItem] Adicionando refeicao ao pedido...
+  [Seq 32: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'Mousse de Cacau 70% com Chia' (qtde: 1)
+  [Seq 33: ip:ItemPedido.calcularSubtotalPorcoes] Subtotal calculado: 1 porcao(oes)
+  [Seq 35: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
+  [Seq 36: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 5/5 (Saldo restante: 0)
+  [Seq 38: viewAssinatura.atualizarBarraProgresso] TELA: Barra de progresso atualizada! Refeicoes restantes para fechar o plano: 0
 
-[Seq 35: Ator -> viewAssinatura.registrarLocalEntrega] CEP: 01302-907
-  [Seq 37: <<create>> en:Endereco.criar] Instanciando endereco de entrega...
-  [Seq 38: en:Endereco.validarCEP] CEP 01302-907 validado = true
-  [Seq 39: as:Assinatura.vincularEndereco] Endereco vinculado: Rua da Consolacao, 930 (Bloco B) - Consolacao, Sao Paulo/SP - CEP: 01302-907
-  [Seq 40: as:Assinatura.calcularValorTotal] Valor total apurado: R$ 149.90
-  [Seq 41: as:Assinatura.atualizarStatus] Status da Assinatura: AGUARDANDO_PAGAMENTO
+[Seq 39: Ator -> viewAssinatura.registrarLocalEntrega] CEP: 01302-907
+  [Seq 40: ctrlAssinatura.definirEnderecoEntrega] Instanciando e vinculando endereco...
+  [Seq 41: <<create>> en:Endereco.criar] Instanciando endereco de entrega...
+  [Seq 42: en:Endereco.validarCEP] CEP 01302-907 validado = true
+  [Seq 44: as:Assinatura.vincularEndereco] Endereco vinculado: Rua da Consolacao, 930 (Bloco B) - Consolacao, Sao Paulo/SP - CEP: 01302-907
+  [Seq 45: as:Assinatura.calcularValorTotal] Valor total apurado: R$ 149.90
+  [Seq 46: as:Assinatura.atualizarStatus] Status da Assinatura: AGUARDANDO_PAGAMENTO
+  [Seq 47: viewAssinatura.exibirResumoParaPagamento] TELA DE RESUMO:
+     Plano: Plano Semanal Compacto (5 refeicoes)
+     Total de Porcoes no Pedido: 5
+     Endereco: Rua da Consolacao, 930 (Bloco B) - Consolacao, Sao Paulo/SP - CEP: 01302-907
+     Status da Assinatura: AGUARDANDO_PAGAMENTO
+     Valor Total a Pagar: R$ 149.90
 
-[Seq 42: Ator -> viewAssinatura.efetuarPagamentoAssinatura] Titular: GIOVANI O CESTARI | Final Cartao: 8899
-  [Seq 44: <<create>> cc:CartaoCredito.criar] Instanciando CartaoCredito do titular GIOVANI O CESTARI
-  [Seq 47: <<create>> pg:Pagamento.criar] Pagamento criado no valor de R$ 149.90 (Status: PENDENTE)
-  [Seq 48: opCartao:OperadoraCartao.autorizarTransacao] Consultando Operadora Visa/Mastercard Gateway para R$ 149.90 -> autorizado = true
-  [Seq 50: pg:Pagamento.confirmarAutorizacao] Status do Pagamento atualizado para: AUTORIZADO
-  [Seq 51: pe:Pedido.aprovarPedido] Status do Pedido atualizado para: APROVADO
-  [Seq 52: as:Assinatura.ativarAssinatura] Assinatura ATIVA! Protocolo: MR-2026-4821
-  [Seq 54: PersistenciaCSV.salvarAssinatura] Dados persistidos com sucesso em 'dados/assinaturas.csv' e 'dados/itens_pedido.csv'!
-  [Seq 55: viewAssinatura.exibirConfirmacaoSucesso] TELA DE SUCESSO: ASSINATURA CONFIRMADA E ATIVA!
+[Seq 48: Ator -> viewAssinatura.efetuarPagamentoAssinatura] Titular: GIOVANI O CESTARI | Final Cartao: 8899
+  [Seq 49: ctrlAssinatura.processarPagamento] Processando pagamento da assinatura...
+  [Seq 50: <<create>> cc:CartaoCredito.criar] Instanciando CartaoCredito do titular GIOVANI O CESTARI
+  [Seq 51: cc:CartaoCredito.validarDadosCartao] Dados formais do cartao validados = true
+  [Seq 53: <<create>> pg:Pagamento.criar] Pagamento criado no valor de R$ 149.90 (Status: PENDENTE)
+  [Seq 55: opCartao:OperadoraCartao.autorizarTransacao] Consultando Operadora Visa/Mastercard Gateway para R$ 149.90 -> autorizado = true
+  [Seq 57: pg:Pagamento.confirmarAutorizacao] Status do Pagamento atualizado para: AUTORIZADO
+  [Seq 58: pe:Pedido.aprovarPedido] Status do Pedido atualizado para: APROVADO
+  [Seq 59: as:Assinatura.ativarAssinatura] Status da Assinatura atualizado para: ATIVA
+  [Seq 60: as:Assinatura.gerarProtocoloEPrevisaoEntrega] Protocolo MR-2026-7572 | Previsao 1a Entrega: 17/11/2026
+  [Seq 61: PersistenciaCSV.salvarAssinatura] Dados persistidos com sucesso em 'dados/assinaturas.csv' e 'dados/itens_pedido.csv'!
+  [Seq 62: viewAssinatura.exibirConfirmacaoSucesso] TELA DE SUCESSO:
+     ================================================================
+     ASSINATURA CONFIRMADA E ATIVA!
+     Protocolo Gerado: MR-2026-7572
+     Previsao da 1a Entrega: 17/11/2026
+     ================================================================
 ```
 
-### 5.2. Saída dos Fluxos Alternativos (A1: SMS Inválido/Limite de Tentativas e A2: Cartão Recusado)
+### 5.2. Saída dos Fluxos Alternativos (FA1: SMS Inválido/Limite de Tentativas, FA2: Limite de Refeições do Plano e FA3: Cartão Recusado)
 ```text
---- [FLUXO ALTERNATIVO A1: Codigo SMS Invalido e Bloqueio por Limite de Tentativas] ---
+--- [FLUXO ALTERNATIVO FA1: Codigo SMS Invalido e Bloqueio por Limite de Tentativas] ---
+
+[Seq 1: Ator -> viewAssinatura.solicitarAutenticacaoSMS] Celular: (11) 91234-5678
+  [Seq 2: ctrlAssinatura.solicitarCodigoSMS] Iniciando solicitacao de codigo SMS...
+  [Seq 3: a:Assinante.buscarPorCelular] Assinante localizado/inicializado para o celular (11) 91234-5678
+  [Seq 4: <<create>> c:CodigoConfirmacao] Codigo SMS '123456' gerado para (11) 91234-5678
+  [Seq 6: viewAssinatura.confirmarEnvioSMS] TELA: Codigo SMS enviado! Verifique seu celular.
+
 [Seq 7: Ator -> viewAssinatura.confirmarAutenticacaoSMS] Codigo inserido: 000000
+  [Seq 8: ctrlAssinatura.validarCodigoSMS] Validando codigo informado...
   [Seq 9: c:CodigoConfirmacao.validar] Tentativa 1/3 -> validado = false
-  [Seq A1: viewAssinatura.exibirErroSMS] TELA (ALERTA SMS): Codigo invalido (Tentativa 1/3). Tente novamente.
+  [Seq FA1: viewAssinatura.exibirErroSMS] TELA (ALERTA SMS): Codigo invalido (Tentativa 1/3). Tente novamente.
 
 [Seq 7: Ator -> viewAssinatura.confirmarAutenticacaoSMS] Codigo inserido: 999999
+  [Seq 8: ctrlAssinatura.validarCodigoSMS] Validando codigo informado...
   [Seq 9: c:CodigoConfirmacao.validar] Tentativa 2/3 -> validado = false
-  [Seq A1: viewAssinatura.exibirErroSMS] TELA (ALERTA SMS): Codigo invalido (Tentativa 2/3). Tente novamente.
+  [Seq FA1: viewAssinatura.exibirErroSMS] TELA (ALERTA SMS): Codigo invalido (Tentativa 2/3). Tente novamente.
 
 [Seq 7: Ator -> viewAssinatura.confirmarAutenticacaoSMS] Codigo inserido: 111111
+  [Seq 8: ctrlAssinatura.validarCodigoSMS] Validando codigo informado...
   [Seq 9: c:CodigoConfirmacao.validar] Tentativa 3/3 -> validado = false
-  [Seq A1: viewAssinatura.exibirErroSMS] TELA (ALERTA SMS): Limite maximo de 3 tentativas excedido! Solicite um novo codigo SMS.
+  [Seq FA1: viewAssinatura.exibirErroSMS] TELA (ALERTA SMS): Limite maximo de 3 tentativas excedido! Solicite um novo codigo SMS.
 
---- [FLUXO ALTERNATIVO A2: Pagamento Nao Autorizado pela Operadora de Cartao] ---
-[Seq 42: Ator -> viewAssinatura.efetuarPagamentoAssinatura] Titular: CLIENTE TESTE RECUSA | Final Cartao: 0000
-  [Seq 48: opCartao:OperadoraCartao.autorizarTransacao] Consultando Operadora Visa/Mastercard Gateway para R$ 149.90 -> autorizado = false
-  [Seq A2: pg:Pagamento.registrarRecusa] Status do Pagamento atualizado para: NAO_AUTORIZADO
-  [Seq A2: viewAssinatura.exibirErroPagamento] TELA (ERRO DE PAGAMENTO): Pagamento nao autorizado pela operadora. Informe outro cartao de credito.
+--- [FLUXO ALTERNATIVO FA2: Quantidade de Refeicoes Incompativel com o Plano] ---
+
+[Seq 1: Ator -> viewAssinatura.solicitarAutenticacaoSMS] Celular: (11) 95555-1234
+  [Seq 2: ctrlAssinatura.solicitarCodigoSMS] Iniciando solicitacao de codigo SMS...
+  [Seq 3: a:Assinante.buscarPorCelular] Assinante localizado/inicializado para o celular (11) 95555-1234
+  [Seq 4: <<create>> c:CodigoConfirmacao] Codigo SMS '123456' gerado para (11) 95555-1234
+  [Seq 6: viewAssinatura.confirmarEnvioSMS] TELA: Codigo SMS enviado! Verifique seu celular.
+
+[Seq 7: Ator -> viewAssinatura.confirmarAutenticacaoSMS] Codigo inserido: 123456
+  [Seq 8: ctrlAssinatura.validarCodigoSMS] Validando codigo informado...
+  [Seq 9: c:CodigoConfirmacao.validar] Tentativa 1/3 -> validado = true
+  [Seq 11: a:Assinante.autenticar] Assinante autenticado com sucesso (ativo = true)
+  [Seq 13: viewAssinatura.exibirPlanosDisponiveis] TELA: Autenticacao concluida! Planos disponiveis:
+     -> [PLANO_SEM_5] Plano Semanal Compacto (5 refeicoes) - R$ 149.90
+     -> [PLANO_SEM_10] Plano Semanal Completo (10 refeicoes) - R$ 279.90
+     -> [PLANO_MEN_20] Plano Mensal Fit (20 refeicoes) - R$ 499.90
+
+[Seq 14: Ator -> viewAssinatura.selecionarPlanoEPreferencias] Plano: PLANO_SEM_5 | Preferencias: [Low Carb]
+  [Seq 15: ctrlAssinatura.iniciarAssinatura] Coordenando criacao da assinatura e filtro de cardapio...
+  [Seq 16: a:Assinante.vincularPreferencias] Preferencias vinculadas: [Low Carb]
+  [Seq 17: pl:Plano.buscarPlano] Plano selecionado: Plano Semanal Compacto (5 refeicoes) | Limite: 5 refeicoes | R$ 149.90
+  [Seq 18: <<create>> as:Assinatura.criar] Criando Assinatura para o celular (11) 95555-1234
+  [Seq 19: <<create>> pe:Pedido.criarPedidoInicial] Pedido inicial criado com status EM_ELABORACAO
+  [Seq 21: ca:Cardapio.buscarCompativeis] Consultando colecao de refeicoes do cardapio (Semana Atual - Nov/2026)...
+  [Seq 22: :Refeicao(CatalogoRefeicoes).filtrarPorPreferencias] Percorrendo colecao de refeicoes...
+  [Seq 23: r:Refeicao.verificarCompatibilidade] 5 refeicoes compativeis encontradas.
+  [Seq 26: viewAssinatura.exibirCardapio] TELA: Cardapio personalizado carregado (Selecione ate 5 refeicoes):
+     -> [REF01] File Mignon Grelhado ao Molho de Ervas | Prato Principal [Proteina: Carne Bovina, 350g, 420 kcal]
+     -> [REF02] Frango Grelhado com Crosta de Gergelim | Prato Principal [Proteina: Peito de Frango, 320g, 380 kcal]
+     -> [REF03] Salmao Assado com Alecrim | Prato Principal [Proteina: Salmao, 300g, 460 kcal]
+     -> [REF04] Mix de Brocolis, Couve-Flor e Cenoura no Vapor | Acompanhamento [Porcao: 180g, 110 kcal]
+     -> [REF06] Mousse de Cacau 70% com Chia | Sobremesa [Zero Acucar, 140 kcal]
+
+[Seq 27: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF01 | Quantidade: 3
+  [Seq 28: ctrlAssinatura.addRefeicao] Buscando refeicao na colecao e adicionando ao pedido...
+  [Seq 29: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF01 - File Mignon Grelhado ao Molho de Ervas
+  [Seq 31: pe:Pedido.adicionarItem] Adicionando refeicao ao pedido...
+  [Seq 32: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'File Mignon Grelhado ao Molho de Ervas' (qtde: 3)
+  [Seq 33: ip:ItemPedido.calcularSubtotalPorcoes] Subtotal calculado: 3 porcao(oes)
+  [Seq 35: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
+  [Seq 36: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 3/5 (Saldo restante: 2)
+  [Seq 38: viewAssinatura.atualizarBarraProgresso] TELA: Barra de progresso atualizada! Refeicoes restantes para fechar o plano: 2
+
+[Seq 27: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF02 | Quantidade: 4
+  [Seq 28: ctrlAssinatura.addRefeicao] Buscando refeicao na colecao e adicionando ao pedido...
+  [Seq 29: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF02 - Frango Grelhado com Crosta de Gergelim
+  [Seq 31: pe:Pedido.adicionarItem] Adicionando refeicao ao pedido...
+  [Seq 32: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'Frango Grelhado com Crosta de Gergelim' (qtde: 4)
+  [Seq 33: ip:ItemPedido.calcularSubtotalPorcoes] Subtotal calculado: 4 porcao(oes)
+  [Seq 35: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
+  [Seq 36: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 7/5 -> LIMITE DO PLANO EXCEDIDO
+  [Seq FA2: :ItemPedido(ColecaoItensPedido).remover] Item removido: a selecao ultrapassava o limite do plano.
+  [Seq FA2: viewAssinatura.exibirErroLimitePlano] TELA (ALERTA LIMITE): Quantidade acima do limite do plano (limite: 5 refeicoes; ainda disponiveis: 2). Ajuste sua selecao.
+
+[Seq 27: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF02 | Quantidade: 2
+  [Seq 28: ctrlAssinatura.addRefeicao] Buscando refeicao na colecao e adicionando ao pedido...
+  [Seq 29: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF02 - Frango Grelhado com Crosta de Gergelim
+  [Seq 31: pe:Pedido.adicionarItem] Adicionando refeicao ao pedido...
+  [Seq 32: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'Frango Grelhado com Crosta de Gergelim' (qtde: 2)
+  [Seq 33: ip:ItemPedido.calcularSubtotalPorcoes] Subtotal calculado: 2 porcao(oes)
+  [Seq 35: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
+  [Seq 36: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 5/5 (Saldo restante: 0)
+  [Seq 38: viewAssinatura.atualizarBarraProgresso] TELA: Barra de progresso atualizada! Refeicoes restantes para fechar o plano: 0
+
+--- [FLUXO ALTERNATIVO FA3: Pagamento Nao Autorizado pela Operadora de Cartao] ---
+
+[Seq 1: Ator -> viewAssinatura.solicitarAutenticacaoSMS] Celular: (11) 91234-5678
+  [Seq 2: ctrlAssinatura.solicitarCodigoSMS] Iniciando solicitacao de codigo SMS...
+  [Seq 3: a:Assinante.buscarPorCelular] Assinante localizado/inicializado para o celular (11) 91234-5678
+  [Seq 4: <<create>> c:CodigoConfirmacao] Codigo SMS '123456' gerado para (11) 91234-5678
+  [Seq 6: viewAssinatura.confirmarEnvioSMS] TELA: Codigo SMS enviado! Verifique seu celular.
+
+[Seq 7: Ator -> viewAssinatura.confirmarAutenticacaoSMS] Codigo inserido: 123456
+  [Seq 8: ctrlAssinatura.validarCodigoSMS] Validando codigo informado...
+  [Seq 9: c:CodigoConfirmacao.validar] Tentativa 1/3 -> validado = true
+  [Seq 11: a:Assinante.autenticar] Assinante autenticado com sucesso (ativo = true)
+  [Seq 13: viewAssinatura.exibirPlanosDisponiveis] TELA: Autenticacao concluida! Planos disponiveis:
+     -> [PLANO_SEM_5] Plano Semanal Compacto (5 refeicoes) - R$ 149.90
+     -> [PLANO_SEM_10] Plano Semanal Completo (10 refeicoes) - R$ 279.90
+     -> [PLANO_MEN_20] Plano Mensal Fit (20 refeicoes) - R$ 499.90
+
+[Seq 14: Ator -> viewAssinatura.selecionarPlanoEPreferencias] Plano: PLANO_SEM_5 | Preferencias: [Low Carb]
+  [Seq 15: ctrlAssinatura.iniciarAssinatura] Coordenando criacao da assinatura e filtro de cardapio...
+  [Seq 16: a:Assinante.vincularPreferencias] Preferencias vinculadas: [Low Carb]
+  [Seq 17: pl:Plano.buscarPlano] Plano selecionado: Plano Semanal Compacto (5 refeicoes) | Limite: 5 refeicoes | R$ 149.90
+  [Seq 18: <<create>> as:Assinatura.criar] Criando Assinatura para o celular (11) 91234-5678
+  [Seq 19: <<create>> pe:Pedido.criarPedidoInicial] Pedido inicial criado com status EM_ELABORACAO
+  [Seq 21: ca:Cardapio.buscarCompativeis] Consultando colecao de refeicoes do cardapio (Semana Atual - Nov/2026)...
+  [Seq 22: :Refeicao(CatalogoRefeicoes).filtrarPorPreferencias] Percorrendo colecao de refeicoes...
+  [Seq 23: r:Refeicao.verificarCompatibilidade] 5 refeicoes compativeis encontradas.
+  [Seq 26: viewAssinatura.exibirCardapio] TELA: Cardapio personalizado carregado (Selecione ate 5 refeicoes):
+     -> [REF01] File Mignon Grelhado ao Molho de Ervas | Prato Principal [Proteina: Carne Bovina, 350g, 420 kcal]
+     -> [REF02] Frango Grelhado com Crosta de Gergelim | Prato Principal [Proteina: Peito de Frango, 320g, 380 kcal]
+     -> [REF03] Salmao Assado com Alecrim | Prato Principal [Proteina: Salmao, 300g, 460 kcal]
+     -> [REF04] Mix de Brocolis, Couve-Flor e Cenoura no Vapor | Acompanhamento [Porcao: 180g, 110 kcal]
+     -> [REF06] Mousse de Cacau 70% com Chia | Sobremesa [Zero Acucar, 140 kcal]
+
+[Seq 27: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF01 | Quantidade: 3
+  [Seq 28: ctrlAssinatura.addRefeicao] Buscando refeicao na colecao e adicionando ao pedido...
+  [Seq 29: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF01 - File Mignon Grelhado ao Molho de Ervas
+  [Seq 31: pe:Pedido.adicionarItem] Adicionando refeicao ao pedido...
+  [Seq 32: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'File Mignon Grelhado ao Molho de Ervas' (qtde: 3)
+  [Seq 33: ip:ItemPedido.calcularSubtotalPorcoes] Subtotal calculado: 3 porcao(oes)
+  [Seq 35: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
+  [Seq 36: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 3/5 (Saldo restante: 2)
+  [Seq 38: viewAssinatura.atualizarBarraProgresso] TELA: Barra de progresso atualizada! Refeicoes restantes para fechar o plano: 2
+
+[Seq 27: Ator -> viewAssinatura.incluirRefeicaoNoPedido] Refeicao: REF04 | Quantidade: 2
+  [Seq 28: ctrlAssinatura.addRefeicao] Buscando refeicao na colecao e adicionando ao pedido...
+  [Seq 29: :Refeicao(CatalogoRefeicoes).buscarRefeicao] Refeicao localizada: REF04 - Mix de Brocolis, Couve-Flor e Cenoura no Vapor
+  [Seq 31: pe:Pedido.adicionarItem] Adicionando refeicao ao pedido...
+  [Seq 32: <<create>> ip:ItemPedido.criar] Instanciando ItemPedido para 'Mix de Brocolis, Couve-Flor e Cenoura no Vapor' (qtde: 2)
+  [Seq 33: ip:ItemPedido.calcularSubtotalPorcoes] Subtotal calculado: 2 porcao(oes)
+  [Seq 35: :ItemPedido(ColecaoItensPedido).add] Item adicionado a colecao de itens do pedido.
+  [Seq 36: pe:Pedido.validarLimiteRefeicoes] Total no pedido: 5/5 (Saldo restante: 0)
+  [Seq 38: viewAssinatura.atualizarBarraProgresso] TELA: Barra de progresso atualizada! Refeicoes restantes para fechar o plano: 0
+
+[Seq 39: Ator -> viewAssinatura.registrarLocalEntrega] CEP: 01310-100
+  [Seq 40: ctrlAssinatura.definirEnderecoEntrega] Instanciando e vinculando endereco...
+  [Seq 41: <<create>> en:Endereco.criar] Instanciando endereco de entrega...
+  [Seq 42: en:Endereco.validarCEP] CEP 01310-100 validado = true
+  [Seq 44: as:Assinatura.vincularEndereco] Endereco vinculado: Av. Paulista, 1000 (Conj 101) - Bela Vista, Sao Paulo/SP - CEP: 01310-100
+  [Seq 45: as:Assinatura.calcularValorTotal] Valor total apurado: R$ 149.90
+  [Seq 46: as:Assinatura.atualizarStatus] Status da Assinatura: AGUARDANDO_PAGAMENTO
+  [Seq 47: viewAssinatura.exibirResumoParaPagamento] TELA DE RESUMO:
+     Plano: Plano Semanal Compacto (5 refeicoes)
+     Total de Porcoes no Pedido: 5
+     Endereco: Av. Paulista, 1000 (Conj 101) - Bela Vista, Sao Paulo/SP - CEP: 01310-100
+     Status da Assinatura: AGUARDANDO_PAGAMENTO
+     Valor Total a Pagar: R$ 149.90
+
+[Seq 48: Ator -> viewAssinatura.efetuarPagamentoAssinatura] Titular: CLIENTE TESTE RECUSA | Final Cartao: 0000
+  [Seq 49: ctrlAssinatura.processarPagamento] Processando pagamento da assinatura...
+  [Seq 50: <<create>> cc:CartaoCredito.criar] Instanciando CartaoCredito do titular CLIENTE TESTE RECUSA
+  [Seq 51: cc:CartaoCredito.validarDadosCartao] Dados formais do cartao validados = true
+  [Seq 53: <<create>> pg:Pagamento.criar] Pagamento criado no valor de R$ 149.90 (Status: PENDENTE)
+  [Seq 55: opCartao:OperadoraCartao.autorizarTransacao] Consultando Operadora Visa/Mastercard Gateway para R$ 149.90 -> autorizado = false
+  [Seq FA3: pg:Pagamento.registrarRecusa] Status do Pagamento atualizado para: NAO_AUTORIZADO
+  [Seq FA3: viewAssinatura.exibirErroPagamento] TELA (ERRO DE PAGAMENTO): Pagamento nao autorizado pela operadora. Informe outro cartao de credito.
 ```
